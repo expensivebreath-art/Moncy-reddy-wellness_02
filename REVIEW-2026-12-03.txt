@@ -1,0 +1,64 @@
+MONCY WELLNESS — REVIEW BUILD — 3 DECEMBER 2026
+
+This package contains the complete website, including the existing photos,
+themes, birthday experience, journal, gallery, and download tools.
+It has not been deployed to the live website.
+
+CHANGES IN THIS REVIEW
+- One reminder scheduler replaces the overlapping schedulers.
+- Period reminders use one stable key per day instead of sending every minute.
+- Notification choices refresh after cloud loading and browser focus changes.
+- Blocked/unsupported permissions show an honest status.
+- Failed preference saves restore the previous toggle setting.
+- Medication reminders have a five-minute grace window and skip logged doses.
+- Saved journal/check-in entries and completed hydration goals skip prompts.
+- A notification service worker supports display on compatible mobile browsers.
+- Settings includes a Send test notification button.
+- The non-working six-digit sync form is hidden, as approved.
+- Ordinary clicks use one subtle effect, as approved; birthday effects and
+  the cat/solar-system scenes remain.
+- The misleading end-to-end encryption badge now says Shared cloud.
+- Reminder controls have accessible names.
+- Several save handlers no longer display success after a failed cloud save.
+
+HOW TO CHECK
+1. Unzip the complete website folder.
+2. Serve it through HTTPS on a test host, or use a local HTTP development
+   server at localhost. Opening index.html as a file does not enable all APIs.
+3. The included Supabase configuration points at your existing shared project.
+   Using it can change the real shared data. Use a separate test Supabase
+   project before creating disposable test entries.
+4. Run media-storage-setup.sql once in the chosen Supabase project if the
+   moncy-media bucket is not configured. Uploads need this storage setup.
+5. In Settings, use Send test notification, choose your categories, reload,
+   and verify the toggles still match the saved preferences.
+6. Check journal uploads, Download Excel, and technical flush.
+
+REMINDER LIMITS
+Scheduled checks run while the page can run. Browser/phone suspension and
+closed-page delivery need a separate push backend, which is not included.
+Display still depends on browser/OS support and notification permission.
+Check-in times: 08:00, 14:00, 21:00 in the device's time zone.
+Hydration times: 11:00, 15:00, 19:00. Journal: 21:00. Sleep: 22:00.
+Non-medication scheduled prompts have a ten-minute grace window.
+Period estimates are checked once daily between 09:00 and 22:00.
+Deduplication uses browser-local storage and cross-tab locks when available;
+separate devices may each receive a reminder.
+
+DATA AND ACCESS
+No live wellness records were changed during development. The existing
+no-login, shared-data model remains. Gallery files have the same public
+sharing model. Authentication/private per-user storage has not been added.
+Cloud sync is still present; only the unused sync-code form is hidden.
+
+TESTED
+Automated checks cover reminder plans, permission denial, save failure,
+deduplication, restored settings, unavailable notification display, journal
+draft preservation, timestamps, XLSX round-trip, long text, and PDF output.
+An isolated browser preview verified the cleaned settings, reminder status,
+hidden sync form, and no console errors on that screen. Actual OS delivery
+on every phone/browser has not been tested. This is not a claim that every
+possible website bug is fixed.
+
+Notification API browser requirements:
+https://developer.mozilla.org/en-US/docs/Web/API/Notifications_API

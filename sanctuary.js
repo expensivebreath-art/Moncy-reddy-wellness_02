@@ -268,7 +268,7 @@ ${lantern(300, 30)}${lantern(800, 0)}${lantern(1300, 40)}
       if (!text || !text.trim() || typeof state === 'undefined') return false;
       state.sanctuary = state.sanctuary || { reflections: [], goodThings: [] };
       state.sanctuary.reflections = state.sanctuary.reflections || [];
-      state.sanctuary.reflections.push({ id: crypto.randomUUID(), kind, text: text.trim(), date: today() });
+      state.sanctuary.reflections.push({ id: crypto.randomUUID(),createdAt:new Date().toISOString(),timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone, kind, text: text.trim(), date: today() });
       saveState(); return true;
     } catch (e) { return false; }
   };
@@ -419,7 +419,7 @@ ${lantern(300, 30)}${lantern(800, 0)}${lantern(1300, 40)}
     const saved = h('div', { class: 'sx-saved' });
     const renderSaved = () => {
       const list = (typeof state !== 'undefined' && state.sanctuary?.reflections || []).slice(-4).reverse();
-      saved.replaceChildren(...(list.length ? [h('p', { class: 'sx-small' }, 'Your saved reflections')] : []), ...list.map(r => h('div', { class: 'sx-saveditem' }, h('span', null, (r.text || '').slice(0, 140)), h('button', { type: 'button', class: 'sx-link', 'aria-label': 'Delete this reflection', onclick: () => { state.sanctuary.reflections = state.sanctuary.reflections.filter(x => x.id !== r.id); saveState(); renderSaved(); } }, 'Delete'))));
+      saved.replaceChildren(...(list.length ? [h('p', { class: 'sx-small' }, 'Your saved reflections')] : []), ...list.map(r => h('div', { class: 'sx-saveditem' }, h('span', null, (r.text || '').slice(0, 140), h('span', {class:'entry-timestamp'}, window.MoncyRecords.timestamp(r))), h('button', { type: 'button', class: 'sx-link', 'aria-label': 'Delete this reflection', onclick: () => { state.sanctuary.reflections = state.sanctuary.reflections.filter(x => x.id !== r.id); saveState(); renderSaved(); } }, 'Delete'))));
     };
     renderSaved();
     return h('div', null, prompt, ta, h('div', { class: 'sx-actions' },
@@ -434,7 +434,7 @@ ${lantern(300, 30)}${lantern(800, 0)}${lantern(1300, 40)}
     return h('div', null, soft(C.goodThingsIntro), ...ins, h('div', { class: 'sx-actions' },
       btn('Save to shared space', () => {
         const t = ins.map(i => i.value.trim()).filter(Boolean); if (!t.length) { status.textContent = 'Nothing to save yet. Noticing is enough too.'; return; }
-        try { state.sanctuary = state.sanctuary || { reflections: [], goodThings: [] }; state.sanctuary.goodThings = state.sanctuary.goodThings || []; state.sanctuary.goodThings.push({ id: crypto.randomUUID(), items: t, date: today() }); saveState(); ins.forEach(i => i.value = ''); status.textContent = 'Saved to your shared space.'; } catch (e) { status.textContent = 'Could not save right now.'; }
+        try { state.sanctuary = state.sanctuary || { reflections: [], goodThings: [] }; state.sanctuary.goodThings = state.sanctuary.goodThings || []; state.sanctuary.goodThings.push({ id: crypto.randomUUID(),createdAt:new Date().toISOString(),timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone, items: t, date: today() }); saveState(); ins.forEach(i => i.value = ''); status.textContent = 'Saved to your shared space.'; } catch (e) { status.textContent = 'Could not save right now.'; }
       }, 'ghost'),
       btn('Not now', () => { ins.forEach(i => i.value = ''); closePanel(); }, 'ghost')), status);
   }

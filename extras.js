@@ -68,7 +68,7 @@
   function setupQuote() {
     $id('quoteFavBtn')?.addEventListener('click', async () => {
       const q = currentQuote(); const i = (state.favourites || []).findIndex(f => f.type === 'Quote' && f.title === q);
-      if (i >= 0) state.favourites.splice(i, 1); else state.favourites.push({ id: uid(), title: q, type: 'Quote', note: 'Quote of the day' });
+      if (i >= 0) state.favourites.splice(i, 1); else state.favourites.push({ id: uid(),createdAt:new Date().toISOString(),timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone, title: q, type: 'Quote', note: 'Quote of the day' });
       await saveState(); toast(i >= 0 ? 'Removed from favourites.' : 'Saved to your favourites ♡');
     });
     $id('quoteAnotherBtn')?.addEventListener('click', () => { quoteShift++; renderQuote(); });
@@ -251,7 +251,7 @@
     });
     $id('reliefSave').addEventListener('click', async () => {
       const t = rText || ''; if (!t) { toast('There’s no text to save. That’s okay.'); return; }
-      state.comfortNotes.push({ id: uid(), text: `[${rMood || 'Let it out'}] ${t}`, date: today() }); await saveState(); toast('Saved to your shared comfort notes.');
+      state.comfortNotes.push({ id: uid(),createdAt:new Date().toISOString(),timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone, text: `[${rMood || 'Let it out'}] ${t}`, date: today() }); await saveState(); toast('Saved to your shared comfort notes.');
     });
     $id('reliefDone').addEventListener('click', () => { reset(); toast('Be gentle with yourself today ♡'); });
   }
@@ -401,12 +401,12 @@ ${st === 'learning' ? `<div class="skill-prog"><button type="button" class="mini
       const b = e.target.closest('[data-sk]'); if (!b) return; const card = b.closest('.skill-card'), id = card.dataset.skill, S = state.skills, sk = allSkills().find(x => x.id === id); if (!sk) return;
       const act = b.dataset.sk;
       if (act === 'status') { S.status[id] = S.status[id] === b.dataset.val ? '' : b.dataset.val; await saveState(); }
-      else if (act === 'practice') { S.practice[id] = S.practice[id] || []; if (!S.practice[id].includes(today())) S.practice[id].push(today()); await saveState(); toast('Nice. Small practice adds up ♡'); }
+      else if (act === 'practice') { S.practice[id] = S.practice[id] || []; if (!S.practice[id].includes(today())) { S.practice[id].push(today()); S.practiceEvents=S.practiceEvents||[]; S.practiceEvents.push({id:uid(),skillId:id,name:sk.name,date:today(),createdAt:new Date().toISOString(),timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone}); } await saveState(); toast('Nice. Small practice adds up ♡'); }
       else if (act === 'remove') { S.removed.push(id); await saveState(); showUndo(`Removed “${sk.name}”.`, async () => { S.removed = S.removed.filter(x => x !== id); await saveState(); }); }
     });
     $id('skillAdd')?.addEventListener('click', async () => {
       const name = $id('skillName').value.trim(); if (!name) { toast('Give your skill a name first.'); return; }
-      state.skills.custom.push({ id: 'c_' + uid(), name, cat: $id('skillCat').value, mins: Math.max(5, Math.min(120, Number($id('skillMins').value) || 15)) }); $id('skillName').value = ''; await saveState(); toast('Skill added.');
+      state.skills.custom.push({ id: 'c_' + uid(),createdAt:new Date().toISOString(),timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone, name, cat: $id('skillCat').value, mins: Math.max(5, Math.min(120, Number($id('skillMins').value) || 15)) }); $id('skillName').value = ''; await saveState(); toast('Skill added.');
     });
   }
 
@@ -452,7 +452,7 @@ ${st === 'learning' ? `<div class="skill-prog"><button type="button" class="mini
     const v = $id('versionList'); if (v) v.innerHTML = VERSIONS.map(([n, d, t]) => `<li><strong>${esc(n)}</strong> <span class="muted">${esc(d)}</span><p>${esc(t)}</p></li>`).join('');
     const l = $id('reqList'); if (!l) return;
     const list = (state.requests || []).slice().reverse();
-    l.innerHTML = list.map(r => entryHTML(r.text, `${r.category} · ${fmt(r.date)} · ${r.status || 'received'}`, '')).join('') || '<div class="empty-state">Your requests will appear here, with their status.</div>';
+    l.innerHTML = list.map(r => entryHTML(r.text, `${r.category} · ${fmt(r.date)} · ${r.status || 'received'}`, '', r)).join('') || '<div class="empty-state">Your requests will appear here, with their status.</div>';
   }
   async function pushRequest(r) { /* Requests are stored in the shared wellness_state row and sync with the rest of the app. */ }
   async function pullStatuses() { /* Shared requests are already synchronized through wellness_state. */ }
@@ -460,7 +460,7 @@ ${st === 'learning' ? `<div class="skill-prog"><button type="button" class="mini
     $id('reqCats')?.addEventListener('click', e => { const b = e.target.closest('[data-reqcat]'); if (!b) return; reqCat = b.dataset.reqcat; $id('reqCats').querySelectorAll('button').forEach(x => x.classList.toggle('selected', x === b)); });
     $id('reqSend')?.addEventListener('click', async () => {
       const text = $id('reqText').value.trim(); if (!text) { toast('Type your idea first.'); return; }
-      const r = { id: uid(), category: reqCat, text, date: today(), status: 'received' }; state.requests.push(r); $id('reqText').value = ''; await saveState(); pushRequest(r); toast('Request sent. Thank you ♡');
+      const r = { id: uid(),createdAt:new Date().toISOString(),timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone, category: reqCat, text, date: today(), status: 'received' }; state.requests.push(r); $id('reqText').value = ''; await saveState(); pushRequest(r); toast('Request sent. Thank you ♡');
     });
   }
 
