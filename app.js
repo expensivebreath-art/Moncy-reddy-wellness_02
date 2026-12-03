@@ -154,25 +154,7 @@ function applyAppearance(theme='light'){
   darkBtn.addEventListener('click',async()=>{state.preferences=state.preferences||{};state.preferences.appearance='dark';applyAppearance('dark');await saveState()});
 })();
 
-// Birthday surprise sequence: gift unwraps (sparkles + music) → letter → photo memories → cake → colourful blast.
-(function setupBirthdayGift(){
-  const overlay=document.getElementById('birthdayGift'); if(!overlay)return;
-  const box=document.getElementById('unwrapGiftBtn'), cake=document.getElementById('birthdayCakeStage'), blast=document.getElementById('birthdayBlast'), photos=document.getElementById('giftPhotosStage');
-  const BE=()=>window.BirthdayExtras||null;
-  overlay.classList.remove('hidden'); document.body.classList.add('gift-open');
-  const unwrap=()=>{overlay.classList.add('unwrapped');box.disabled=true;try{BE()?.burst(overlay);BE()?.music.start()}catch(e){console.warn(e)}};
-  const showPhotos=()=>{overlay.classList.add('photo-time');setTimeout(()=>photos?.scrollIntoView({behavior:'smooth',block:'center'}),80);};
-  const showCake=()=>{overlay.classList.remove('photo-time');overlay.classList.add('cake-time');setTimeout(()=>cake.scrollIntoView({behavior:'smooth',block:'center'}),80);};
-  const cutCake=()=>{overlay.classList.add('cake-cut');setTimeout(()=>{overlay.classList.add('birthday-fireworks');blast.scrollIntoView({behavior:'smooth',block:'center'});},700);};
-  const close=()=>{overlay.classList.add('hidden');document.body.classList.remove('gift-open');try{BE()?.music.stop()}catch(e){}};
-  box?.addEventListener('click',unwrap);
-  document.getElementById('toCakeBtn')?.addEventListener('click',showPhotos);
-  document.getElementById('toCakeFromPhotos')?.addEventListener('click',showCake);
-  document.getElementById('cutCakeBtn')?.addEventListener('click',cutCake);
-  document.getElementById('enterGiftBtn')?.addEventListener('click',close);
-  document.getElementById('skipGiftBtn')?.addEventListener('click',close);
-  document.getElementById('giftMusicBtn')?.addEventListener('click',()=>{try{BE()?.music.toggle()}catch(e){}});
-})();
+// The birthday greeting was removed at the user's request.
 
 // Theme-specific cursor preferences are saved with the shared wellness state.
 function applyCursorStyle(style){
@@ -185,7 +167,7 @@ function applyCursorStyle(style){
 window.applyThemeCursor=()=>{
   state.preferences=state.preferences||{};state.preferences.themeCursors=state.preferences.themeCursors||{space:'galaxy',bloom:'petal'};
   const skin=document.body.dataset.skin==='space'?'space':'bloom';
-  let chosen=state.preferences.themeCursors[skin]||(skin==='space'?'galaxy':'petal');if(skin==='space'&&!['galaxy','default'].includes(chosen))chosen='galaxy';if(skin==='bloom'&&!['petal','default'].includes(chosen))chosen='petal';state.preferences.themeCursors[skin]=chosen;applyCursorStyle(chosen);
+  let chosen=state.preferences.themeCursors[skin]||(skin==='space'?'galaxy':'petal');if(skin==='space'&&!['galaxy','default'].includes(chosen))chosen='galaxy';if(skin==='bloom'&&!['petal','default'].includes(chosen))chosen='petal';state.preferences.themeCursors[skin]=chosen;applyCursorStyle(chosen);const toggle=document.getElementById('cursorToggle');if(toggle)toggle.checked=chosen!=='default';
 };
 // Context-aware click effects: each control gets a matching space or floral burst.
 (function setupThemeEffects(){

@@ -23,6 +23,12 @@ img,video,audio,canvas { max-width:100%; }
 .view.active-view { animation:none; filter:none; }
 .setting-row { overflow-wrap:anywhere; }
 .theme-cursor-card .cursor-picker { grid-template-columns:repeat(auto-fit,minmax(112px,150px)); }
+/* Clear, lightweight pointers; theme preference values stay compatible with saved data. */
+body[data-skin=bloom] { --pcur:url('assets/cursor-bloom-arrow.svg') 4 3,auto; --pcur2:url('assets/cursor-bloom-arrow.svg') 4 3,pointer; }
+body[data-skin=space] { --pcur:url('assets/cursor-orbit-arrow.svg') 4 3,auto; --pcur2:url('assets/cursor-orbit-arrow.svg') 4 3,pointer; }
+body[class*=cursor-] :is(input[type=range],canvas) { cursor:grab; }
+body[class*=cursor-] :is(input[type=range],canvas):active { cursor:grabbing; }
+body[class*=cursor-] :is(button,input,select,textarea):disabled { cursor:not-allowed; }
 @media(max-width:560px) {
  .entry-item { flex-wrap:wrap; }
  .entry-item>div:first-child { flex-basis:100%; }
