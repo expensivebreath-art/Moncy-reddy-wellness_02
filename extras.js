@@ -76,23 +76,10 @@
 
   /* =============== THEMES =============== */
   function setupThemes() {
-    const sw = document.querySelector('.theme-switch');
-    if (!sw) return;
-    sw.innerHTML = '<button type="button" class="theme-choice active" id="bloomThemeBtn" aria-pressed="true" title="Bloom floral theme">✿ <span>Bloom</span></button><button type="button" class="theme-choice" id="spaceThemeBtn" aria-pressed="false" title="Space galaxy theme">✦ <span>Space</span></button>';
-    const bloom = $id('bloomThemeBtn'), space = $id('spaceThemeBtn');
-    const apply = (skin='bloom') => {
-      skin = skin === 'space' ? 'space' : 'bloom';
-      document.body.dataset.skin = skin;
-      document.body.dataset.theme = 'dark';
-      bloom.classList.toggle('active', skin === 'bloom'); bloom.setAttribute('aria-pressed', String(skin === 'bloom'));
-      space.classList.toggle('active', skin === 'space'); space.setAttribute('aria-pressed', String(skin === 'space'));
-      const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = skin === 'space' ? '#050b18' : '#210c19';
-      window.applyThemeCursor?.(); renderQuote();
+    window.applyMoncySkin = function(skin) {
+      if(window.MoncyWorld){window.MoncyWorld.apply();return;}
+      document.body.dataset.skin=skin==='space'?'space':'bloom';
     };
-    window.applyMoncySkin = apply;
-    space.addEventListener('click', async () => { state.preferences = state.preferences || {}; state.preferences.skin = 'space'; apply('space'); await saveState(); });
-    bloom.addEventListener('click', async () => { state.preferences = state.preferences || {}; state.preferences.skin = 'bloom'; apply('bloom'); await saveState(); });
-    apply(state.preferences?.skin || 'bloom');
   }
 
   /* =============== NAVIGATION + VIEWS =============== */

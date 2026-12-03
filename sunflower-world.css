@@ -1,0 +1,94 @@
+/* Sunflower World: raised glass surfaces, a quiet conservatory, readable content. */
+body.sunflower-world[data-theme][data-skin] {
+ --ink:#302b20;--muted:#6c6655;--rose:#bc8a2f;--rose-dark:#956a19;--paper:#fffdf6;--cream:#f8f4e7;--line:#b8a98b66;--world-glass:rgba(255,252,241,.89);--world-surface:#faf5e9;--world-control:rgba(255,253,245,.9);--world-rim:rgba(255,255,255,.94);--world-shadow:rgba(75,53,20,.16);--world-accent:#e9bd64;--world-accent-ink:#302411;--world-heading:'Playfair Display';--world-font:'DM Sans';
+ background:#efe7d4;color:var(--ink);font-size:16px;min-height:100vh;isolation:isolate;
+}
+body.sunflower-world[data-theme][data-skin]::before {content:'';position:fixed;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(250,247,234,.48),rgba(250,247,234,.24)),url('assets/conservatory-sunlight.png') center/cover no-repeat;pointer-events:none;}
+body.sunflower-world[data-theme][data-skin][data-world-mode=moonlight] {--ink:#edf0ee;--muted:#b8c6cb;--rose:#d9b365;--rose-dark:#edc97d;--paper:#192832;--cream:#0b1822;--line:#91abba55;--world-glass:rgba(17,34,46,.94);--world-surface:#182b38;--world-control:rgba(27,48,62,.96);--world-rim:rgba(193,221,240,.3);--world-shadow:rgba(0,0,0,.4);--world-accent:#dfb769;--world-accent-ink:#241c0f;background:#08131d;}
+body.sunflower-world[data-theme][data-skin][data-world-mode=moonlight]::before {background:linear-gradient(90deg,rgba(6,18,29,.3),rgba(6,18,29,.12)),url('assets/conservatory-moonlight.png') center/cover no-repeat;}
+body.sunflower-world[data-theme][data-skin],body.sunflower-world[data-theme][data-skin] * {font-family:var(--world-font),sans-serif!important;}
+body.sunflower-world[data-theme][data-skin] :is(h1,h2,h3,.quote-text) {font-family:var(--world-heading),serif!important;color:var(--ink);}
+body.sunflower-world[data-theme][data-skin] h1 {font-size:clamp(2rem,3.3vw,3.5rem);line-height:1.15;}
+body.sunflower-world[data-theme][data-skin] :is(p,.muted,.lead,.small-note,.feature-copy,.entry-meta,.entry-timestamp) {color:var(--muted);}
+body.sunflower-world[data-theme][data-skin] .eyebrow {color:var(--muted);font-size:.75rem;letter-spacing:.13em;}
+body.sunflower-world[data-theme][data-skin] :is(.small-note,.entry-timestamp,.home-stat>span,.feature-copy) {font-size:.85rem;line-height:1.65;}
+body.sunflower-world[data-theme][data-skin] .petal,body.sunflower-world[data-theme][data-skin] .sun-art::before,body.sunflower-world[data-theme][data-skin] .sun-art::after {display:none!important;}
+body.sunflower-world[data-theme][data-skin] .app {grid-template-columns:218px minmax(0,1fr);max-width:1740px;padding:22px;gap:22px;}
+body.sunflower-world[data-theme][data-skin] .main-area {padding:12px 4px 40px;overflow:visible;min-width:0;}
+body.sunflower-world[data-theme][data-skin] .sidebar {height:calc(100dvh - 44px);min-height:0;top:22px;padding:25px 14px;border:1px solid var(--world-rim);border-radius:24px;background:var(--world-glass);box-shadow:inset 0 1px 0 var(--world-rim),0 10px 24px var(--world-shadow);backdrop-filter:blur(16px);}
+body.sunflower-world[data-theme][data-skin] .wordmark {font-size:1.1rem;margin:4px 2px 25px;gap:9px;color:var(--ink);}
+body.sunflower-world[data-theme][data-skin] .wordmark small {color:var(--muted);font-size:.65rem;}
+body.sunflower-world[data-theme][data-skin] .nav-item {color:var(--muted);font-size:1rem;min-height:43px;padding:10px 12px;gap:11px;}
+body.sunflower-world[data-theme][data-skin] .nav-item span {font-size:.85rem;}
+body.sunflower-world[data-theme][data-skin] .nav-item:is(.active,:hover) {background:var(--world-control);color:var(--ink);box-shadow:inset 0 1px 0 var(--world-rim),0 3px 6px var(--world-shadow);}
+body.sunflower-world[data-theme][data-skin] .nav-item.active {border:1px solid #d9af5c88;background:linear-gradient(150deg,#f1d594aa,#c69c4e22);}
+body.sunflower-world[data-theme][data-skin] .mini-quote {border-color:var(--line);color:var(--muted);font-size:.85rem;}
+body.sunflower-world[data-theme][data-skin] .topbar {margin:0 0 24px;gap:12px;min-height:52px;}
+body.sunflower-world[data-theme][data-skin] .top-actions {gap:9px;display:flex;flex-wrap:wrap;align-items:center;}
+body.sunflower-world[data-theme][data-skin] :is(.theme-switch,.font-theme-tabs) {background:var(--world-control);border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:inset 0 1px 0 var(--world-rim);}
+body.sunflower-world[data-theme][data-skin] .theme-choice {color:var(--muted);padding:9px 13px;font-size:.85rem;min-height:40px;}
+body.sunflower-world[data-theme][data-skin] .theme-choice.active {background:linear-gradient(145deg,#f7dda0,#dab05c);color:#302411;box-shadow:inset 0 1px 0 #fff8db,0 2px 5px var(--world-shadow);}
+body.sunflower-world[data-theme][data-skin] :is(.encryption-badge,.soft-pill,.prediction-box,.media-chip) {background:var(--world-control);border:1px solid var(--line);color:var(--muted);}
+body.sunflower-world[data-theme][data-skin] :is(.panel,.health-card,.feature-card,.home-stat,.quote-card,.home-health,.theme-cursor-card,.font-preview-choice,.explore-group,.welcome,.coming-soon-banner) {background:var(--world-glass);background-image:none;border:1px solid var(--line);border-top-color:var(--world-rim);border-radius:20px;color:var(--ink);box-shadow:inset 0 1px 0 var(--world-rim),inset 0 -1px 0 #00000008,0 7px 18px var(--world-shadow);backdrop-filter:blur(14px) saturate(1.1);}
+body.sunflower-world[data-theme][data-skin] .welcome {display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,.85fr);gap:24px;align-items:center;padding:28px;overflow:hidden;}
+body.sunflower-world[data-theme][data-skin] .welcome>div:first-child {min-width:0;}
+body.sunflower-world[data-theme][data-skin] .welcome .lead {font-size:1rem;max-width:440px;}
+body.sunflower-world[data-theme][data-skin] .welcome-actions {display:flex;flex-wrap:wrap;gap:9px;margin-top:24px;}
+body.sunflower-world[data-theme][data-skin] .welcome-actions .btn {font-size:.9rem;}
+body.sunflower-world[data-theme][data-skin] .home-avatar {width:44px;height:44px;margin-bottom:18px;color:var(--ink);background:var(--world-control);border-color:var(--line);}
+body.sunflower-world[data-theme][data-skin] #themeScene {height:auto;min-height:460px;max-width:none;width:100%;border:1px solid var(--world-rim);border-radius:150px 150px 22px 22px;background:linear-gradient(140deg,#fffdf555,#f5d58922);box-shadow:inset 2px 3px 6px #ffffff88,inset -2px -4px 8px #6143101a,0 9px 24px var(--world-shadow);padding:22px 12px 14px;text-align:center;overflow:hidden;}
+body.sunflower-world[data-theme][data-skin][data-world-mode=moonlight] #themeScene {background:linear-gradient(140deg,#a4cde111,#07172444);box-shadow:inset 2px 3px 6px #d0ebff22,inset -2px -4px 8px #0006,0 9px 24px var(--world-shadow);}
+.plant-heading {font-size:1.45rem;max-width:230px;margin:auto!important;line-height:1.25;}
+.plant-viewport {height:320px;position:relative;max-width:100%;touch-action:pan-y;}
+.plant-viewport canvas {display:block;width:100%!important;height:100%!important;outline:none;}
+.plant-fallback {position:absolute;inset:20px;display:grid;place-items:center;font-size:7rem;filter:drop-shadow(0 14px 6px #0002);}
+.plant-ready .plant-fallback {display:none;}
+.plant-actions {display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+.plant-actions .btn {min-width:115px;}
+.plant-caption {font-size:.85rem;margin:2px 0 12px;min-height:1.4em;}
+body.sunflower-world[data-theme][data-skin] :is(.btn,.mini-btn,.icon-btn,.mind-time,.mood-options button,.water-quick button,.cursor-choice,.tab,.font-theme-tabs button) {border:1px solid var(--line);border-top-color:var(--world-rim);background:var(--world-control);color:var(--ink);box-shadow:inset 0 1px 1px var(--world-rim),inset 0 -2px 3px #00000009,0 3px 5px var(--world-shadow);border-radius:13px;min-height:43px;font-size:.9rem;transform:translateY(0);}
+body.sunflower-world[data-theme][data-skin][data-skin] .btn.primary {background:linear-gradient(145deg,#f5d28a,#d6a54b)!important;border-color:#c79943;color:#302411!important;box-shadow:inset 0 1px 1px #fff9de,inset 0 -2px 3px #8c61192a,0 4px 7px var(--world-shadow);}
+body.sunflower-world[data-theme][data-skin] :is(.btn,.mini-btn,.icon-btn):not(:disabled):hover {transform:translateY(-2px);box-shadow:inset 0 1px 1px var(--world-rim),0 6px 12px var(--world-shadow);}
+body.sunflower-world[data-theme][data-skin] :is(.btn,.mini-btn,.icon-btn):not(:disabled):active {transform:translateY(1px) scale(.98);box-shadow:inset 0 2px 5px var(--world-shadow);}
+body.sunflower-world[data-theme][data-skin] .text-btn {color:var(--rose-dark);font-size:.9rem;}
+body.sunflower-world[data-theme][data-skin][data-world-mode=moonlight] .text-btn {color:#ead090;}
+body.sunflower-world[data-theme][data-skin] :is(input,textarea,select) {font-size:1rem;background:var(--world-control);color:var(--ink);border-color:var(--line);box-shadow:inset 0 2px 4px var(--world-shadow),0 1px 0 var(--world-rim);}
+body.sunflower-world[data-theme][data-skin] input::placeholder,body.sunflower-world[data-theme][data-skin] textarea::placeholder {color:var(--muted);opacity:.8;}
+body.sunflower-world[data-theme][data-skin] label {font-size:.9rem;color:var(--ink);}
+body.sunflower-world[data-theme][data-skin] :is(.entry-item,.empty-state,.health-tabs,.mind-time,.soft-pill,.prediction-box,.week-chart,.skill-card,.comfort-suggestion,.cycle-insight,.coming-soon-pill) {background:var(--world-control);color:var(--ink);border-color:var(--line);}
+body.sunflower-world[data-theme][data-skin] :is(.feature-title,.home-stat strong,.mind-slider-current strong,.settings-subheading h3,.font-preview-choice,.entry-item strong,.cursor-choice span,.font-sample) {color:var(--ink);}
+body.sunflower-world[data-theme][data-skin] .feature-icon,body.sunflower-world[data-theme][data-skin] :is(.pink,.peach,.butter,.blue,.lilac) {color:var(--ink);background:#b5b88833;}
+body.sunflower-world[data-theme][data-skin] :is(.progress-track,.water-progress) {background:linear-gradient(#00000016,#ffffff22);border:1px solid var(--line);box-shadow:inset 0 2px 4px var(--world-shadow);border-radius:999px;overflow:hidden;}
+body.sunflower-world[data-theme][data-skin] .progress-track>span {background:linear-gradient(180deg,#b2d2cb,#679b92 70%,#91bdb4);box-shadow:inset 0 2px 2px #efffff99;border-radius:999px;}
+body.sunflower-world[data-theme][data-skin] .home-health-grid {gap:12px;}
+body.sunflower-world[data-theme][data-skin] .home-stat {padding:18px;}
+body.sunflower-world[data-theme][data-skin] .home-health {padding:22px;margin-top:22px;}
+body.sunflower-world[data-theme][data-skin] .quote-card {margin:22px 0;}
+body.sunflower-world[data-theme][data-skin] :is(.section-head,.panel-head) {gap:14px;flex-wrap:wrap;}
+body.sunflower-world[data-theme][data-skin] .section-head p {font-size:.9rem;}
+body.sunflower-world[data-theme][data-skin] .quote-text {font-size:1.25rem;color:var(--ink);}
+body.sunflower-world[data-theme][data-skin] .font-preview-choice[aria-pressed=true],body.sunflower-world[data-theme][data-skin] .cursor-choice[aria-pressed=true],body.sunflower-world[data-theme][data-skin] .mind-time.active,body.sunflower-world[data-theme][data-skin] .tab.active {border-color:#bb923e;background:linear-gradient(140deg,#e5c68744,#bc923e1a);color:var(--ink);}
+.appearance-mode-panel {padding:20px 0;border-bottom:1px solid var(--line);margin-bottom:20px;}
+.appearance-mode-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+.appearance-schedule {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;}
+.appearance-mode-status {font-size:.9rem;line-height:1.65;margin:14px 0 0;color:var(--muted);}
+.world-mode-error {min-height:1.5em;color:#a0372d!important;font-size:.9rem;}
+body[data-world-mode=moonlight] .world-mode-error {color:#ffb6a6!important;}
+body.sunflower-world[data-theme][data-skin] footer {color:var(--muted);}
+body.sunflower-world[data-theme][data-skin] .theme-click-effect {display:none!important;}
+body.sunflower-world[data-theme][data-skin] :focus-visible {outline:3px solid var(--rose);outline-offset:4px;}
+@media(min-width:1100px) {body.sunflower-world[data-theme][data-skin] .home-health-grid {grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(max-width:1050px) and (min-width:721px) {body.sunflower-world[data-theme][data-skin] .app {grid-template-columns:190px minmax(0,1fr);gap:16px;padding:16px;}body.sunflower-world[data-theme][data-skin] .welcome {grid-template-columns:minmax(0,1fr);padding:22px;}body.sunflower-world[data-theme][data-skin] #themeScene {max-width:460px;justify-self:center;}body.sunflower-world[data-theme][data-skin] .sidebar {top:16px;height:calc(100dvh - 32px);}body.sunflower-world[data-theme][data-skin] .theme-choice {padding:8px 10px;}}
+@media(max-width:720px) {body.sunflower-world[data-theme][data-skin] .app {display:block;padding:14px;}body.sunflower-world[data-theme][data-skin] .main-area {padding:2px 0 110px!important;}body.sunflower-world[data-theme][data-skin] .sidebar {position:fixed;z-index:40;top:auto;bottom:10px;left:10px;right:10px;width:auto;height:67px;min-height:0;padding:6px;border-radius:19px;background:var(--world-glass);backdrop-filter:blur(20px);}body.sunflower-world[data-theme][data-skin] .sidebar nav {display:flex;overflow-x:auto;overflow-y:hidden;gap:3px;scrollbar-width:thin;}body.sunflower-world[data-theme][data-skin] .nav-item {display:flex;flex-direction:column;min-width:70px;width:auto;gap:3px;justify-content:center;padding:5px 8px;flex:0 0 auto;min-height:48px;}body.sunflower-world[data-theme][data-skin] .nav-item span {font-size:.72rem;white-space:nowrap;}body.sunflower-world[data-theme][data-skin] .welcome {grid-template-columns:minmax(0,1fr);padding:22px 18px;gap:22px;}body.sunflower-world[data-theme][data-skin] #themeScene {border-radius:130px 130px 20px 20px;max-width:430px;justify-self:center;min-height:420px;}body.sunflower-world[data-theme][data-skin] .plant-viewport {height:280px;}body.sunflower-world[data-theme][data-skin] .topbar {align-items:flex-start;margin-bottom:18px;}body.sunflower-world[data-theme][data-skin] .top-actions {gap:8px;justify-content:flex-start;}body.sunflower-world[data-theme][data-skin] .encryption-badge {display:none;}body.sunflower-world[data-theme][data-skin] .theme-choice {font-size:.8rem;padding:8px 11px;}body.sunflower-world[data-theme][data-skin] .home-health {padding:18px;}body.sunflower-world[data-theme][data-skin] .home-health-grid {grid-template-columns:repeat(2,minmax(0,1fr));}body.sunflower-world[data-theme][data-skin] .home-stat {padding:14px;}body.sunflower-world[data-theme][data-skin] .home-stat strong {font-size:1.5rem;}body.sunflower-world[data-theme][data-skin] .topbar .eyebrow {display:none;}.appearance-mode-grid {grid-template-columns:minmax(0,1fr);}}
+@media(max-width:400px) {body.sunflower-world[data-theme][data-skin] .home-health-grid,.appearance-schedule {grid-template-columns:minmax(0,1fr);}body.sunflower-world[data-theme][data-skin] .theme-choice {padding:7px 8px;font-size:.75rem;}}
+@media(prefers-reduced-transparency:reduce) {body.sunflower-world[data-theme][data-skin] {--world-glass:var(--paper);}body.sunflower-world[data-theme][data-skin] :is(.panel,.sidebar,.welcome) {backdrop-filter:none;}}
+@media(prefers-reduced-motion:reduce) {body.sunflower-world[data-theme][data-skin] :is(.btn,.mini-btn,.icon-btn):hover,body.sunflower-world[data-theme][data-skin] :is(.btn,.mini-btn,.icon-btn):active {transform:none;}}
+
+body.sunflower-world .period-window{background:var(--world-glass)!important;border-color:var(--line)!important;color:var(--ink)!important}
+body.sunflower-world .period-window :is(h3,.eyebrow,.calendar-legend,.calendar-weekday){color:var(--ink)!important}
+body.sunflower-world .period-window .calendar-day{background:var(--world-control)!important;color:var(--ink)!important;border-color:var(--line)!important}
+body.sunflower-world .period-window .calendar-day.is-today{border:2px solid #b89039!important}
+body.sunflower-world .period-window .calendar-day.is-period{background:#a85946!important;color:#fff!important}
+body.sunflower-world .period-window .calendar-day.is-predicted{background:#987443!important;color:#fff!important}
+body.sunflower-world .period-window .calendar-day.is-fertile{background:#46715c!important;color:#fff!important}
+body.sunflower-world .period-window .mini-btn{background:var(--world-control)!important;color:var(--ink)!important;border-color:var(--line)!important}
