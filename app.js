@@ -37,6 +37,7 @@ function subscribeSharedState(){
   }).subscribe(status=>{const el=$('settingsStorageStatus');if(el)el.textContent=status==='SUBSCRIBED'?'Connected · Live sync':status==='CHANNEL_ERROR'?'Connection error':status==='TIMED_OUT'?'Connection timed out':'Connecting…';});
 }
 async function saveState(){
+  if(window.MoncyCloudReady===false){toast('Your space is still connecting. Please wait before saving.');return false;}
   if(!client){toast('Cloud is not connected. Your changes were not saved.');return false;}
   const snapshot=JSON.parse(JSON.stringify(state));
   saveQueue=saveQueue.then(async()=>{
@@ -52,9 +53,10 @@ async function saveState(){
   return saveQueue;
 }
 function setStorageStatus(){const el=$('settingsStorageStatus');if(el)el.textContent=cloudConfigured?'Connecting…':'Not configured';}
-function showApp(){ $('authView').classList.add('hidden');$('appView').classList.remove('hidden');setStorageStatus();$('todayLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});applyAppearance(state.preferences?.appearance||'light');window.applyMoncySkin?.(state.preferences?.skin||'blush');renderAll();applyMoodAmbience();subscribeSharedState();window.MoncyNotifications?.loaded();}
-function showAuth(message=''){ $('appView').classList.add('hidden');$('authView').classList.remove('hidden');if(message)$('authMessage').textContent=message; }
+function showApp(){ window.MoncyCloudReady=true;$('appView').inert=false;document.body.classList.add('cloud-ready');window.dispatchEvent(new Event('moncy-cloud-ready'));  $('authView').classList.add('hidden');$('appView').classList.remove('hidden');setStorageStatus();$('todayLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});applyAppearance(state.preferences?.appearance||'light');window.applyMoncySkin?.(state.preferences?.skin||'blush');renderAll();applyMoodAmbience();subscribeSharedState();window.MoncyNotifications?.loaded();}
+function showAuth(message=''){ window.MoncyCloudReady=false;$('appView').inert=true;$('appView').classList.remove('hidden');$('authView').classList.remove('hidden');if(message)$('authMessage').textContent=message;document.body.classList.add('cloud-error'); }
 async function start(){
+  window.MoncyCloudReady=false;document.body.classList.remove('cloud-error');
   if(!cloudConfigured){$('connectionTitle').textContent='Cloud setup needed';showAuth('Supabase could not load. Check your internet connection and supabase-config.js.');return}
   $('connectionTitle').textContent='Connecting to your shared space';
   try{await loadState();showApp()}catch(e){$('connectionTitle').textContent='Database setup needed';showAuth('Run supabase-setup.sql in the Supabase SQL Editor for this project, then refresh. Details: '+e.message)}
@@ -114,7 +116,7 @@ $('saveJournal').addEventListener('click',async()=>{
   $('journalTitle').value='';$('journalBody').value='';$('journalMood').value='';$('journalPrompt').value='';window.resetJournalMedia?.();toast('Journal entry saved.');
  } finally {button.disabled=false;}
 });
-$('saveQuickNote').addEventListener('click',async()=>{const note=$('quickNote').value.trim();if(!note){toast('Write a quick thought first.');return}state.quickNotes.push({id:crypto.randomUUID(),createdAt:new Date().toISOString(),timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone,note,date:today()});$('quickNote').value='';if(await saveState()===false)return;toast('Little note saved.')});
+$('saveQuickNote').addEventListener('click',async()=>{const button=$('saveQuickNote');if(button.disabled)return;const draft=$('quickNote').value,note=draft.trim();if(!note){toast('Write a quick thought first.');return}const entry={id:crypto.randomUUID(),createdAt:new Date().toISOString(),timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone,note,date:today()};button.disabled=true;state.quickNotes.push(entry);try{if(await saveState()===false){state.quickNotes=state.quickNotes.filter(item=>item.id!==entry.id);return;}if($('quickNote').value===draft)$('quickNote').value='';toast('Little note saved.');}finally{button.disabled=false;}});
 $('addPlannerTask').addEventListener('click',async()=>{const text=$('plannerTask').value.trim();if(!text)return toast('Add a task first.');state.planner.push({id:crypto.randomUUID(),createdAt:new Date().toISOString(),timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone,text,when:$('plannerWhen').value,done:false,date:today()});$('plannerTask').value='';if(await saveState()===false)return;toast('Added to your planner.')});
 $('addGoal').addEventListener('click',async()=>{const text=$('goalText').value.trim();if(!text)return toast('Add a goal first.');state.goals.push({id:crypto.randomUUID(),createdAt:new Date().toISOString(),timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone,text,step:$('goalStep').value.trim(),done:false});$('goalText').value='';$('goalStep').value='';if(await saveState()===false)return;toast('A little dream saved.')});
 $('addFavourite').addEventListener('click',async()=>{const title=$('favouriteTitle').value.trim();if(!title)return toast('Add a title first.');state.favourites.push({id:crypto.randomUUID(),createdAt:new Date().toISOString(),timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone,title,type:$('favouriteType').value,note:$('favouriteNote').value.trim()});$('favouriteTitle').value='';$('favouriteNote').value='';if(await saveState()===false)return;toast('Added to your favourites.')});

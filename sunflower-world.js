@@ -6,7 +6,7 @@
  const fonts={sunlight:['Playfair Display','Cormorant Garamond','Quicksand','Poppins'],moonlight:['Space Grotesk','DM Sans','Montserrat','Playfair Display','Cinzel','Orbitron']};
  function applyFonts(mode){
   const skin=mode==='moonlight'?'space':'bloom',chosen=state.preferences?.themeFonts?.[skin];
-  const display=chosen&&chosen!=='Orbitron'?chosen:(mode==='moonlight'?'Space Grotesk':'Playfair Display');
+  const display=chosen&&chosen!=='Orbitron'?chosen:(document.body.classList.contains('atelier')?'Quicksand':mode==='moonlight'?'Space Grotesk':'Playfair Display');
   const body=['Quicksand','Poppins','Montserrat','Space Grotesk','DM Sans'].includes(display)?display:'DM Sans';
   document.body.style.setProperty('--world-heading','"'+display+'"');document.body.style.setProperty('--world-font','"'+body+'"');
   document.querySelectorAll('[data-font-for]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.fontFor===skin&&button.dataset.font===display)));
@@ -21,7 +21,7 @@
   $('worldSchedule')?.classList.toggle('hidden',($('worldMode')?.value||cfg.mode)!=='auto');
   const zone=Intl.DateTimeFormat().resolvedOptions().timeZone||'device local time';
   if($('worldModeStatus'))$('worldModeStatus').textContent=(cfg.mode==='auto'?`Automatic by time · Sunlight ${cfg.sunlightAt}–${cfg.moonlightAt}`:cfg.mode==='system'?'Following this device’s appearance':`Always ${mode==='sunlight'?'Sunlight':'Moonlight'}`)+` · ${mode==='sunlight'?'Sunlight':'Moonlight'} now · ${zone}`;
-  const greeting=document.querySelector('#home .welcome h1');if(greeting)greeting.textContent=mode==='moonlight'?'A gentle night, Moncy':'Your little world, Moncy';
+  const greeting=document.querySelector('#home .welcome h1');if(greeting&&!document.body.classList.contains('atelier'))greeting.textContent=mode==='moonlight'?'A gentle night, Moncy':'Your little world, Moncy';
   applyFonts(mode);window.applyThemeCursor?.();
   if(lastMode!==mode){lastMode=mode;window.dispatchEvent(new CustomEvent('moncy-world-mode',{detail:{mode}}));}
  }
