@@ -56,13 +56,17 @@
           const ext = file.name.match(/\.([a-z0-9]{1,8})$/i)?.[1]?.toLowerCase() || 'bin';
           const path = `${new Date().toISOString().slice(0, 10)}/${crypto.randomUUID()}.${ext}`;
           const { error } = await client.storage.from('moncy-media').upload(path, file, { contentType: file.type, cacheControl: '31536000', upsert: false });
-          if (error) throw new Error('Upload failed. The media storage setup may be missing, or the connection failed. Your entry and already attached files are kept.');
+          if (error) {
+            const detail = String(error.message || '');
+            const reason = /bucket.*not.*found/i.test(detail) ? 'Gallery storage has not been enabled yet. The site owner needs to complete the media storage setup.' : /row.level|policy|unauthorized|permission/i.test(detail) ? 'Gallery storage is not allowing uploads. The site owner needs to check upload permissions.' : 'The upload could not finish. Check your connection and try again.';
+            throw new Error(reason + ' Your journal draft and attached files are kept.');
+          }
           const { data } = client.storage.from('moncy-media').getPublicUrl(path);
           gallery.push({ id: crypto.randomUUID(), name: file.name, type: file.type, size: file.size, path, url: data.publicUrl, uploadedAt: new Date().toISOString() });
           galleryPreview();
         }
         status.textContent = 'Attached. Save the journal entry to keep these files with your thoughts. Original files are preserved.';
-      } catch (error) { status.textContent = error.message; toast(error.message); }
+      } catch (error) { status.textContent = error.message; toast('Upload could not finish. See the message below the gallery controls.'); }
       finally { busy = false; save.disabled = false; event.target.disabled = false; event.target.value = ''; }
     });
     const originalRender = window.renderAll;

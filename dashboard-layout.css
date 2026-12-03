@@ -1,0 +1,30 @@
+body.dashboard-layout.sunflower-world[data-theme][data-skin] .main-area{max-width:1500px;width:100%;margin:auto;padding:22px 28px}
+body.dashboard-layout.sunflower-world[data-theme][data-skin]::before{filter:blur(12px);opacity:.38;transform:scale(1.04)}
+body.dashboard-layout.sunflower-world[data-theme][data-skin] .welcome{display:block;min-height:0;padding:26px 30px;margin-bottom:20px;background:var(--world-glass);border-radius:24px}
+body.dashboard-layout.sunflower-world[data-theme][data-skin] .welcome h1{font-size:clamp(1.8rem,3vw,2.6rem)}
+body.dashboard-layout.sunflower-world[data-theme][data-skin] .welcome .lead{max-width:none;margin:10px 0}
+body.dashboard-layout.sunflower-world[data-theme][data-skin] .home-avatar{float:right;margin:0}
+body.dashboard-layout.sunflower-world[data-theme][data-skin] .welcome-actions{margin-top:16px}
+.dashboard-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);gap:20px;align-items:stretch}
+body.dashboard-layout.sunflower-world[data-theme][data-skin] .dashboard-grid>.home-health{margin:0;padding:24px;min-width:0}
+body.dashboard-layout.sunflower-world[data-theme][data-skin] .dashboard-grid #themeScene{min-height:0;border-radius:24px;padding:18px;background:var(--world-glass)}
+body.dashboard-layout.sunflower-world[data-theme][data-skin] .plant-viewport{height:250px}
+body.dashboard-layout.sunflower-world[data-theme][data-skin] .plant-heading{font-size:1.25rem}
+body.dashboard-layout.sunflower-world[data-theme][data-skin] .home-health-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+body.dashboard-layout.sunflower-world[data-theme][data-skin] .home-stat{padding:14px;min-height:120px;box-shadow:none;border-radius:14px}
+body.dashboard-layout.sunflower-world[data-theme][data-skin] .home-stat strong{font-size:1.35rem}
+body.dashboard-layout.sunflower-world[data-theme][data-skin] .section-head h2{font-size:1.5rem}
+.dashboard-note{padding:24px;min-width:0}.dashboard-note textarea{min-height:160px;margin:20px 0}
+.dashboard-more>summary,.dashboard-explore>summary{cursor:pointer;padding:14px 12px;font-weight:600;list-style-position:inside;border-radius:12px}
+.dashboard-more[open]>summary{background:var(--world-control)}
+.more-options{padding:6px 0 8px 12px;border-left:1px solid var(--line);margin-left:12px}
+.dashboard-explore{margin-top:22px;border:1px solid var(--line);border-radius:20px;background:var(--world-glass);backdrop-filter:blur(24px)}
+.dashboard-explore>summary{padding:20px 24px}.dashboard-explore-content{padding:0 24px 24px}.dashboard-explore .bottom-grid{display:block}
+body.dashboard-layout.sunflower-world[data-theme][data-skin] :is(.view:not(#home)>.panel,.view:not(#home)>article){max-width:1100px;margin-left:auto;margin-right:auto}
+body.dashboard-layout.sunflower-world[data-theme][data-skin] :is(input,textarea,select){box-shadow:none;border:1px solid var(--line);border-radius:12px;background:var(--world-control)}
+body.dashboard-layout.sunflower-world[data-theme][data-skin] .nav-item{min-height:37px;padding:9px 12px}
+body.dashboard-layout.sunflower-world[data-theme][data-skin] .sidebar nav{gap:3px;scrollbar-width:thin;scrollbar-color:#b9a56c55 transparent}
+@media(max-width:1050px){.dashboard-grid{grid-template-columns:minmax(0,1fr)}body.dashboard-layout.sunflower-world[data-theme][data-skin] .plant-viewport{height:240px}}
+@media(max-width:720px){body.dashboard-layout.sunflower-world[data-theme][data-skin] .main-area{padding:16px 12px}.dashboard-grid{gap:14px}body.dashboard-layout.sunflower-world[data-theme][data-skin] .home-health-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-more{flex:0 0 auto}.dashboard-more[open] .more-options{position:fixed;bottom:80px;left:12px;right:12px;max-height:65dvh;overflow:auto;padding:12px;margin:0;background:var(--world-surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 40px #0004}.dashboard-more>summary{white-space:nowrap}.dashboard-explore-content{padding:0 14px 14px}}
+
+body.dashboard-layout.sunflower-world[data-theme][data-skin] summary{color:var(--ink)}
