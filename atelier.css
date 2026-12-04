@@ -75,3 +75,33 @@ body.atelier.sunflower-world[data-theme][data-skin] .app::before{background:radi
 @media(max-width:760px){body.atelier.sunflower-world[data-theme][data-skin] #nav .nav-item{min-width:0;flex:1 1 0;padding:8px 4px;font-size:.78rem;justify-content:center}body.atelier.sunflower-world[data-theme][data-skin] .topbar>.wordmark{display:block!important}body.atelier.sunflower-world[data-theme][data-skin] #nav{min-width:0;gap:0}.little-moments{margin-bottom:16px}}
 @media(min-width:761px) and (max-height:850px){.sunflower-stage{min-height:680px}.mood-petals{width:29%}.little-moments{height:26%;top:34%}.floating-stats{width:24%}.sunshine-notes{bottom:230px}}
 body.atelier .icon-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* Mobile app shell and lightweight living companion. */
+.mobile-nav-icon{display:none}.plant-art{position:relative;height:100%;aspect-ratio:2/3;max-width:100%;margin:auto;transform-origin:50% 88%;animation:plant-breathe 7s ease-in-out infinite}.plant-art .sunflower-sculpture{object-fit:fill}.plant-face{position:absolute;left:53%;top:19%;width:17%;height:9%;padding:0;border:0;background:transparent;box-shadow:none;cursor:pointer;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:10%;transform:rotate(-9deg);z-index:3}.plant-eyes{display:flex;width:72%;justify-content:space-between}.plant-eyes i{display:block;width:15%;aspect-ratio:1/1.5;background:#fff5ce;border-radius:50%;box-shadow:0 1px 2px #301e16;animation:plant-blink 6s infinite}.plant-smile{width:46%;height:27%;border:2px solid #fff5ce;border-top:0;border-radius:0 0 50% 50%}.plant-wave .plant-art{animation:atelier-wave 2s ease}.plant-water .plant-smile{width:58%;height:32%}.plant-face:focus-visible{outline:2px solid white;outline-offset:5px;border-radius:50%}@keyframes plant-breathe{0%,100%{transform:rotate(-.6deg)}50%{transform:rotate(.6deg)}}@keyframes plant-blink{0%,44%,48%,100%{transform:scaleY(1)}46%{transform:scaleY(.08)}}
+@media(max-width:760px){
+ body.atelier.sunflower-world[data-theme][data-skin]{padding:0;background:#f7f4df}
+ body.atelier.sunflower-world[data-theme][data-skin] .app{border:0;border-radius:0;min-height:100dvh;overflow:clip}
+ body.atelier.sunflower-world[data-theme][data-skin] .main-area{padding:0 18px 100px!important}
+ body.atelier.sunflower-world[data-theme][data-skin] .topbar{height:64px;display:flex;justify-content:space-between;padding:8px 0;margin-bottom:8px}
+ body.atelier.sunflower-world[data-theme][data-skin] .topbar .wordmark{flex:none}
+ body.atelier.sunflower-world[data-theme][data-skin] #nav{position:fixed;z-index:100;bottom:max(9px,env(safe-area-inset-bottom));left:10px;right:10px;width:auto;display:flex;padding:5px;margin:0;border-radius:26px;background:var(--world-glass);backdrop-filter:blur(18px);box-shadow:0 5px 25px #26321f26}
+ body.atelier.sunflower-world[data-theme][data-skin] #nav .nav-item{display:flex;flex:1;flex-direction:column;gap:3px;min-width:0;min-height:56px;font-size:.7rem;padding:5px 2px;border-radius:20px}
+ .mobile-nav-icon{display:block;font-family:system-ui!important;font-size:23px;line-height:24px}
+ body.atelier.sunflower-world[data-theme][data-skin] .top-actions .icon-btn{min-height:44px;width:44px;height:44px}
+ .sunflower-stage{grid-template-columns:1.1fr 1fr;gap:14px 8px;padding-top:0}
+ body.atelier.sunflower-world[data-theme][data-skin] .welcome h1{font-size:2.6rem;line-height:1.1}.greeting-line{font-size:.5em}
+ body.atelier.sunflower-world[data-theme][data-skin] .welcome .lead{font-size:.88rem;margin:10px 0 4px}
+ body.atelier.sunflower-world[data-theme][data-skin] #themeScene{grid-row:2;grid-column:1;height:275px;margin:0;z-index:0}
+ body.atelier.sunflower-world[data-theme][data-skin] .plant-viewport{height:225px}
+ .plant-actions{bottom:3px!important;gap:4px!important}.plant-actions .btn{min-height:44px!important;font-size:.7rem!important;padding:5px 7px!important}.plant-caption{display:none}
+ .mood-petals{grid-row:2;grid-column:2;align-self:center;aspect-ratio:1}.mood-petal{min-height:65px;font-size:.78rem}.mood-centre{font-size:.8rem}
+ .floating-stats{grid-row:3;grid-column:1/-1;gap:7px}.stat-bubble{width:29%;max-width:104px}.stat-bubble strong{font-size:1rem}.stat-add{width:30px;height:44px;font-size:1.3rem}
+ .floating-composer{grid-row:4;grid-column:1/-1;padding:12px}.floating-composer textarea{height:106px;font-size:16px!important}.quick-compose-tools{gap:6px}.quick-compose-tools button{min-height:44px!important}.quick-compose-tools .text-btn{font-size:.7rem!important}
+ .little-moments{grid-row:5;grid-column:1/-1;height:125px;margin:8px 0 12px;display:flex;flex-direction:column-reverse;gap:8px}.little-moments>p{text-align:left;font-size:1rem;margin:0}.memory-fan{display:flex;gap:9px;height:90px}.memory-card{position:relative;inset:auto;transform:none;width:33.33%;height:90px;border-radius:14px}.memory-card:hover{transform:translateY(-2px)}.memory-card span{font-size:.65rem}
+ body.atelier input,body.atelier select,body.atelier textarea{font-size:16px!important}body.atelier .view{scroll-margin-top:10px}
+ .atelier-dialog{max-height:calc(100dvh - 24px);overscroll-behavior:contain}.dialog-head{position:sticky;top:-20px;z-index:2;background:var(--world-glass);backdrop-filter:blur(16px);padding:10px 0}.dialog-close{min-width:44px;min-height:44px}
+ body.atelier .toast{bottom:90px}body.atelier .journal-tools{gap:8px;flex-wrap:wrap}body.atelier .journal-tools .btn{min-height:44px!important}
+}
+@media(prefers-reduced-motion:reduce){.plant-art,.plant-eyes i{animation:none!important}}body.atelier.atelier-reduce-motion .plant-art,body.atelier.atelier-reduce-motion .plant-eyes i{animation:none!important}
+.plant-face::after{content:'';position:absolute;inset:-12px}.plant-wave .sunflower-sculpture{animation:none}.plant-art:has(.plant-face:focus-visible){outline:none}
+@media(max-width:760px){body.atelier.keyboard-open #nav{display:none!important}.plant-caption{display:block!important;position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important}}
+@media(prefers-reduced-motion:reduce){.plant-art,.plant-eyes i,.plant-wave .sunflower-sculpture{animation:none!important}}
