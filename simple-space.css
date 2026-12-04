@@ -1,0 +1,28 @@
+body.simple-space{background:radial-gradient(ellipse at 100% 70%,#e6b629 0,transparent 65%),linear-gradient(145deg,#032b21,#254728 50%,#aeac45);background-attachment:fixed;color:#fff9dc;min-height:100vh}
+body.simple-space::before,body.simple-space::after{display:none!important}
+body.simple-space .main-area{max-width:1000px;margin:auto;padding:24px 24px 120px!important}
+body.simple-space #home> :not(h1):not(.journal-compose):not(.simple-week){display:none!important}
+body.simple-space .topbar{position:relative!important;background:none!important;box-shadow:none!important}
+body.simple-space #nav{position:fixed!important;top:auto!important;bottom:12px!important;left:50%!important;transform:translateX(-50%)!important;width:min(94%,600px)!important;display:grid!important;grid-template-columns:repeat(4,1fr)!important;background:#173a2ccf!important;border:1px solid #fff5;border-radius:24px;backdrop-filter:blur(20px);z-index:100}
+body.simple-space #nav button{color:#fff7d7!important;min-width:0!important;min-height:64px!important}
+body.simple-space #nav button.active{background:#f6d56a33!important;color:#ffe180!important}
+body.simple-space #home>h1{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,7vw,64px);font-weight:500;margin:20px 0 28px}
+body.simple-space .panel,body.simple-space .health-card,body.simple-space .entry,body.simple-space .journal-shelf,body.simple-space .atelier-dialog{background:#fffae31f!important;border:1px solid #fff7bd66!important;border-radius:24px!important;box-shadow:0 12px 30px #001c1518!important;backdrop-filter:blur(22px);color:#fff9df!important}
+body.simple-space .journal-compose{display:block!important;width:100%;padding:22px!important;margin:0 0 20px}
+body.simple-space label,body.simple-space .muted,body.simple-space .lead,body.simple-space h1,body.simple-space h2,body.simple-space h3,body.simple-space .journal-date{color:inherit!important}
+body.simple-space input,body.simple-space textarea,body.simple-space select{background:#092e2440!important;color:#fffbe9!important;border:1px solid #fff4!important;border-radius:14px!important;box-shadow:none!important;font-family:'DM Sans',sans-serif}
+body.simple-space option{background:#173b2e}
+body.simple-space textarea::placeholder,body.simple-space input::placeholder{color:#eee9c9!important}
+body.simple-space .btn.primary{background:linear-gradient(120deg,#f6d76b,#ffeab0)!important;color:#193d2d!important;border:0!important;border-radius:30px!important}
+body.simple-space .journal-tools{display:flex!important;flex-wrap:wrap;gap:8px}
+body.simple-space .simple-mood{display:block;margin:16px 0}
+body.simple-space #saveJournal{width:100%;margin-top:12px}
+body.simple-space .simple-week{padding:20px}
+body.simple-space .simple-days{display:flex;justify-content:space-between;color:#f8d978;white-space:pre-line;text-align:center;line-height:2}
+body.simple-space .journal-layout{display:block!important}
+body.simple-space .atelier-dialog{background:#194631f5!important}
+body.simple-space .simple-option{display:block;width:100%;padding:20px;text-align:left;color:inherit;background:transparent;border:0;border-bottom:1px solid #fff3;font-size:18px}
+body.simple-space #tabCompanion,body.simple-space [data-health-tab="meds"],body.simple-space .meds-card,body.simple-space .page-title .eyebrow,body.simple-space #journal .lead,body.simple-space #journalLocationBtn,body.simple-space .built-for-moncy{display:none!important}
+body.simple-space .health-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:600px){body.simple-space .main-area{padding:12px 16px 110px!important}body.simple-space .health-summary-grid{grid-template-columns:1fr}body.simple-space .journal-compose{padding:18px!important}body.simple-space .health-tabs{overflow:auto;display:flex}body.simple-space .topbar .wordmark{display:none!important}}
+
