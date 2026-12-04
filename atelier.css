@@ -105,3 +105,9 @@ body.atelier .icon-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;
 .plant-face::after{content:'';position:absolute;inset:-12px}.plant-wave .sunflower-sculpture{animation:none}.plant-art:has(.plant-face:focus-visible){outline:none}
 @media(max-width:760px){body.atelier.keyboard-open #nav{display:none!important}.plant-caption{display:block!important;position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important}}
 @media(prefers-reduced-motion:reduce){.plant-art,.plant-eyes i,.plant-wave .sunflower-sculpture{animation:none!important}}
+body.atelier .plant-viewport{position:relative;isolation:isolate}
+body.atelier .sunflower-canvas{display:block;width:100%;height:100%;min-height:230px;touch-action:none;cursor:grab}
+body.atelier .sunflower-canvas:active{cursor:grabbing}
+body.atelier .plant-viewport .plant-fallback{display:grid;place-items:center;height:100%;font-size:clamp(5rem,18vw,10rem);filter:drop-shadow(0 12px 12px #76611d33)}
+body.atelier .plant-ready>.plant-art,body.atelier .plant-ready>.sunflower-sculpture{display:none!important}
+@media(max-width:760px){body.atelier .sunflower-canvas{min-height:215px}}
